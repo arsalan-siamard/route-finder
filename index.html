@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Route Finder</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="graph-data.js"></script>
+  <script defer src="routing.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-content">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M6 17v-6a4 4 0 0 1 4-4h8m-4-4 4 4-4 4" />
+          <circle cx="6" cy="19" r="2" />
+        </svg>
+      </span>
+      <span class="brand-name">Route Finder</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <h1>Find the fastest route</h1>
+      <p>Choose two places to plan a trip on the city’s one-way roads.</p>
+    </div>
+
+    <div class="workspace">
+      <section class="panel map-panel" aria-labelledby="map-heading">
+        <div class="panel-heading">
+          <h2 id="map-heading">City map</h2>
+          <p class="map-count" id="map-count"></p>
+        </div>
+        <p class="scroll-hint">Scroll sideways to see the full map.</p>
+        <div class="map-scroll" tabindex="0" role="region" aria-label="Scrollable city map">
+          <svg id="city-map" viewBox="0 0 960 600" role="group" aria-label="Places and one-way roads">
+            <defs>
+              <marker id="road-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse">
+                <path d="M2 2L11 6L2 10Z" />
+              </marker>
+              <marker id="route-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse">
+                <path d="M1 0L11 6L1 12Z" />
+              </marker>
+            </defs>
+            <g id="road-lines" aria-hidden="true"></g>
+            <g id="road-times" aria-hidden="true"></g>
+            <g id="places" role="group" aria-label="Select a place"></g>
+          </svg>
+        </div>
+        <ul class="map-legend" aria-label="Map legend">
+          <li><span class="legend-arrow" aria-hidden="true"></span>One-way road</li>
+          <li><span class="legend-arrow legend-route" aria-hidden="true"></span>Fastest route</li>
+          <li><span class="legend-time" aria-hidden="true">4</span>Road time (min)</li>
+        </ul>
+      </section>
+
+      <section class="panel planner" aria-labelledby="planner-heading">
+        <div class="panel-heading planner-heading">
+          <h2 id="planner-heading">Plan a route</h2>
+          <button id="clear-route" type="button" disabled>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 8a6 6 0 1 1 0 4M4 4v4h4" />
+            </svg>
+            Clear
+          </button>
+        </div>
+
+        <dl class="endpoints">
+          <div class="endpoint endpoint-start">
+            <dt>Start</dt>
+            <dd id="start-place">Select a place</dd>
+          </div>
+          <div class="endpoint endpoint-destination">
+            <dt>Destination</dt>
+            <dd id="destination-place">Select a place</dd>
+          </div>
+        </dl>
+
+        <div class="planner-result">
+          <div class="route-prompt" id="route-prompt">
+            <p class="prompt-title" id="prompt-title">Choose a starting place</p>
+            <p id="prompt-detail">Click a letter on the map to begin.</p>
+          </div>
+          <div class="route-result" id="route-result" hidden>
+            <div class="result-top">
+              <h3>Fastest route</h3>
+              <p class="route-duration"><strong id="route-minutes"></strong> min</p>
+            </div>
+            <ol class="stop-list" id="route-stops" aria-label="Stops in travel order"></ol>
+          </div>
+          <p class="sr-only" id="route-announcement" role="status" aria-atomic="true"></p>
+        </div>
+      </section>
+    </div>
+    <noscript><p>Enable JavaScript to draw the city map and find routes.</p></noscript>
+  </main>
+</body>
+</html>
